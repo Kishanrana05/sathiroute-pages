@@ -107,6 +107,7 @@
         (search ? "&" + search.slice(1) : "")
       );
       var errorDesc = params.get("error_description");
+      var linkType = params.get("type");
       if (errorDesc) {
         var badge = document.getElementById("badge");
         badge.textContent = "!";
@@ -114,8 +115,12 @@
         document.getElementById("title").textContent = "Verification Link Expired";
         document.getElementById("message").textContent =
           errorDesc.replace(/\+/g, " ") +
-          ". Open the SathiRoute app and sign up again or request a fresh email.";
+          ". Open the SathiRoute app and tap Resend Verification or Forgot Password.";
         document.getElementById("next-steps").style.display = "none";
+      } else if (linkType === "recovery") {
+        document.getElementById("title").textContent = "Password Reset Ready";
+        document.getElementById("message").textContent =
+          "If your Supabase reset email uses a 6-digit code, enter it inside the SathiRoute app under Forgot Password -> Enter Reset Code.";
       }
     })();
   </script>
