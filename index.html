@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SathiRoute — Email Verified</title>
+  <style>
+    :root {
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --bg: #f6f8fa;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      max-width: 440px;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+    .badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: #e6f4f1;
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      margin-bottom: 16px;
+    }
+    .badge.err {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+    p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .steps {
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+    .steps li { margin-bottom: 6px; }
+    .steps li:last-child { margin-bottom: 0; }
+    .links a {
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div id="badge" class="badge">✓</div>
+    <h1 id="title">Email Verification Successful!</h1>
+    <p id="message">
+      Your SathiRoute account is now verified. You can close this page, return to the SathiRoute app, and log in with your email and password.
+    </p>
+    <ol class="steps" id="next-steps">
+      <li>Open the <strong>SathiRoute</strong> app on your phone.</li>
+      <li>Tap <strong>Sign In</strong> using your registered email and password.</li>
+      <li>Set your daily route in <strong>My Route</strong> to find matching commuters!</li>
+    </ol>
+    <div class="links">
+      <a href="./privacy.html">Privacy Policy &amp; Community Rules</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var hash = window.location.hash || "";
+      var search = window.location.search || "";
+      var params = new URLSearchParams(
+        (hash.startsWith("#") ? hash.slice(1) : hash) +
+        (search ? "&" + search.slice(1) : "")
+      );
+      var errorDesc = params.get("error_description");
+      if (errorDesc) {
+        var badge = document.getElementById("badge");
+        badge.textContent = "!";
+        badge.classList.add("err");
+        document.getElementById("title").textContent = "Verification Link Expired";
+        document.getElementById("message").textContent =
+          errorDesc.replace(/\+/g, " ") +
+          ". Open the SathiRoute app and sign up again or request a fresh email.";
+        document.getElementById("next-steps").style.display = "none";
+      }
+    })();
+  </script>
+</body>
+</html>
